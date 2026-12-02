@@ -1,0 +1,109 @@
+/* Campus Connect – responsive layer.
+   Loaded last on every page. Only adds rules for small/medium screens;
+   desktop (>1100px) appearance is unchanged. */
+
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+.leaflet-container, [id*="map"] { max-width: 100%; }
+.table-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+input, select, textarea { max-width: 100%; }
+
+/* ---------- Tablet & below: portal sidebar becomes a top navigation bar ---------- */
+@media (max-width: 800px) {
+  .app-shell { display: block; }
+
+  .sidebar {
+    position: sticky; top: 0; inset: auto;
+    width: 100%; height: auto;
+    flex-direction: row; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    z-index: 20;
+  }
+  .sidebar .brand { padding: 0; flex: 0 0 auto; }
+  .sidebar .brand > span:last-child { font-size: 16px; }
+  .brand-mark { width: 36px; height: 36px; font-size: 19px; }
+  .sidebar .brand small { display: none; }
+  .side-label, .sidebar-bottom, .help-card, .profile-mini { display: none; }
+
+  .sidebar nav {
+    display: flex; gap: 6px; flex: 1 1 auto; min-width: 0;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .sidebar nav::-webkit-scrollbar { display: none; }
+  .sidebar nav a,
+  .sidebar nav a:not(.active),
+  .sidebar nav a.active {
+    flex: 0 0 auto; white-space: nowrap;
+    font-size: 13px; padding: 9px 12px; gap: 8px;
+    justify-content: flex-start;
+  }
+  .sidebar nav a span { font-size: 15px; width: auto; }
+  .sidebar nav a.active { box-shadow: inset 0 -3px #6790ff; }
+
+  .main { margin-left: 0; padding-left: 16px; padding-right: 16px; max-width: 100%; }
+  .topbar { height: auto; min-height: 72px; padding: 14px 0; gap: 12px; flex-wrap: wrap; }
+  .topbar h1 { font-size: 20px; }
+  .top-actions { flex-wrap: wrap; gap: 10px; }
+
+  .content-grid, .lower-grid, .notify-layout, .provider-grid { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .connection-grid { grid-template-columns: 1fr; }
+
+  table { min-width: 560px; }
+  .panel, .stat-card, .welcome { min-width: 0; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 520px) {
+  .main { padding-left: 12px; padding-right: 12px; }
+  .sidebar { padding: 8px 10px; }
+  .sidebar .brand > span:last-child { font-size: 14px; }
+  .sidebar nav a, .sidebar nav a:not(.active), .sidebar nav a.active { font-size: 12px; padding: 8px 10px; }
+
+  .topbar { align-items: flex-start; }
+  .topbar h1 { font-size: 18px; line-height: 1.2; }
+  .top-actions { width: 100%; justify-content: flex-start; }
+  .cc-profile { max-width: 100%; }
+  .cc-profile span { overflow-wrap: anywhere; }
+
+  .provider-grid, .departure-grid { grid-template-columns: 1fr; }
+  .panel { padding: 14px 12px; }
+  .welcome { padding: 20px 16px; }
+  .welcome h2 { font-size: 19px; }
+
+  .page-intro, .panel-heading, .connection-heading { flex-direction: column; align-items: flex-start; }
+  .page-intro .btn, .welcome .btn { width: 100%; text-align: center; justify-content: center; }
+
+  form .grid, .form-grid, .form-row { grid-template-columns: 1fr !important; }
+  button, .btn, .table-action { min-height: 40px; }
+  input, select, textarea { font-size: 16px; } /* stops iOS zoom on focus */
+  table { min-width: 520px; }
+}
+
+/* ---------- Public pages (landing / login / register) ---------- */
+@media (max-width: 950px) {
+  body { overflow-x: hidden; }
+}
+@media (max-width: 680px) {
+  .login-page, .auth-page, .auth-card, .login-card, .register-card { max-width: 100%; }
+}
+@media (max-width: 380px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  h1 { overflow-wrap: anywhere; }
+}
+
+/* Landing header on tablets (681–1000px): keep it on one tidy line */
+@media (min-width: 681px) and (max-width: 1000px) {
+  .site-header { gap: 14px; padding-left: 20px; padding-right: 20px; }
+  .brand-name small { display: none; }
+  .main-nav { gap: 16px; }
+  .main-nav a, .sign-in { white-space: nowrap; }
+  .header-actions { gap: 12px; flex: 0 0 auto; }
+  .header-register { white-space: nowrap; }
+}
+
+/* ---------- Very large screens ---------- */
+@media (min-width: 1800px) {
+  .main { margin-left: 252px; margin-right: auto; }
+}
